@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d26">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Office Book">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Computer &amp; Microsoft Office, Part 2</title>
+<style>
+:root{--bg:#0a2a1b;--paper:#f2f8f4;--ink:#16251d;--grid:rgba(33,115,70,.09);--ok:#dcf1e4;--warn:#fff1cf;--deep:#0f3d26;--g:#217346;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04100a;--paper:#13221a;--ink:#e6f1ea;--grid:rgba(120,220,170,.07);--ok:#173a2a;--warn:#3a3016;--deep:#0a2418;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#04100a;--paper:#13221a;--ink:#e6f1ea;--grid:rgba(120,220,170,.07);--ok:#173a2a;--warn:#3a3016;--deep:#0a2418;color-scheme:dark}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#book{position:relative;height:100%;max-width:520px;margin:0 auto;perspective:1600px;overflow:hidden;touch-action:pan-y}
+.pg{position:absolute;inset:0 0 56px;background:var(--paper);transform-origin:100% 50%;transition:transform .9s cubic-bezier(.55,.05,.25,1);backface-visibility:hidden;display:flex;flex-direction:column;box-shadow:inset 10px 0 16px -12px rgba(0,0,0,.5)}
+.pg.t{transform:rotateY(180deg)}
+.hd{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--deep);color:#fff}
+.hd span{margin-left:auto;font-size:13px;opacity:.85}
+.lg{width:28px;height:28px;flex:none}
+.in{flex:1;overflow-y:auto;padding:16px 18px 28px;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/56px 100%}
+.ti{position:relative;margin:4px 6px 18px 0;padding:12px 14px;font:700 25px/1.15 Georgia,"Times New Roman",serif;color:#fff;background:var(--g);outline:2px solid var(--g);outline-offset:4px}
+.ti:after{content:"";position:absolute;right:-7px;bottom:-7px;width:9px;height:9px;background:var(--g);border:2px solid var(--paper)}
+.pg.on .ti{animation:sel .8s .5s both}
+@keyframes sel{from{clip-path:inset(-10px 100% -10px -10px)}to{clip-path:inset(-10px -10px -10px -10px)}}
+h3{margin:16px 0 8px;padding-left:9px;border-left:4px solid var(--g);font:700 16px Georgia,serif}
+ul{margin:0;padding:0;list-style:none}
+li{position:relative;padding:0 0 9px 18px}
+li:before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;background:var(--g)}
+code{font:600 13px ui-monospace,Menlo,Consolas,monospace;background:var(--ok);padding:1px 5px;border-radius:3px}
+.w,.c{padding:10px 12px;border-radius:4px}
+.w{background:var(--warn);border-left:4px solid #e0a82e}
+.c{background:var(--ok);font-weight:600}
+.d{display:flex;gap:10px;align-items:baseline;padding:3px 0}
+.d b{flex:none;min-width:54px;text-align:center;background:var(--g);color:#fff;border-radius:3px;font-size:12px;padding:2px 4px}
+.cv{background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(160deg,#1e8c55,#0b3322);transition-duration:1.3s;justify-content:center;align-items:center;text-align:center;color:#fff;padding:24px}
+.cv .lg{width:104px;height:104px;margin-bottom:8px}
+.cv .ti{background:#fff;color:var(--deep);outline-color:#fff;font-size:32px;margin:18px 10px 14px}
+.cv .ti:after{background:#fff;border-color:#0b3322}
+.cv h2{margin:0;font:400 20px Georgia,serif}
+.hint{margin-top:44px;font-weight:600;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(10px)}}
+#ft{position:absolute;inset:auto 0 0;height:56px;background:var(--deep);color:#fff;display:flex;align-items:center;gap:4px;padding:0 6px;z-index:200}
+#ft button{width:46px;height:46px;border:0;background:none;color:#fff;font-size:30px;cursor:pointer;border-radius:50%}
+#ft button:focus-visible{outline:2px solid #5fd39a}
+#lb{flex:1;text-align:center;font-weight:600;font-size:14px;line-height:1.25}
+#pb{position:absolute;top:0;left:0;height:3px;background:#5fd39a;transition:width .6s}
+#cf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:150}
+#cf i{position:absolute;top:-16px;width:9px;height:15px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+.fin{text-align:center;padding-top:28px}
+.tr{font-size:88px;line-height:1.1}
+.pg.on .tr{animation:pop 1s .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+.fin h2{font:700 28px/1.2 Georgia,serif;margin:10px 0}
+.fin button,.fin .nx{display:block;box-sizing:border-box;width:100%;max-width:340px;margin:14px auto 0;padding:14px;border:0;border-radius:8px;background:var(--g);color:#fff;font:700 16px system-ui;text-decoration:none}
+.fin .nx{background:var(--deep)}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="x" viewBox="0 0 32 32"><rect x="1" y="1" width="14" height="14" rx="3" fill="#185abd"/><rect x="17" y="1" width="14" height="14" rx="3" fill="#c43e1c"/><rect x="1" y="17" width="14" height="14" rx="3" fill="#8a2b3a"/><rect x="17" y="17" width="14" height="14" rx="3" fill="#2f6f8f"/><g fill="#fff" font-family="Georgia,serif" font-weight="700" font-size="10" text-anchor="middle"><text x="8" y="11">W</text><text x="24" y="11">P</text><text x="8" y="27">A</text><text x="24" y="27">✓</text></g></symbol></svg>
+<div id="book">
+<div class="pg cv"><svg class="lg"><use href="#x"/></svg><div>Computer &amp; Microsoft Office</div><h1 class="ti">Office Skills, Part 2</h1><h2>Computer basics, Word, PowerPoint, Canva, Databases</h2><div class="hint">Swipe left to right to open ›</div></div>
+<div id="cf"></div><div id="ft"><div id="pb"></div><button id="pv" aria-label="Previous page">‹</button><div id="lb"></div><button id="nx" aria-label="Next page">›</button></div>
+</div>
+<script>
+const P=[
+['Plan days 1–7','1. Files, cloud and email',['Keep files in folders and sync them to the cloud so any device can open them. Google gives 15 GB free, shared by Drive, Gmail and Photos; OneDrive gives 5 GB free.','Name files so you can find them: ~2026-12_CV_YourName.docx~, never ~final2~. Make one folder per skill plus one for your portfolio.','A professional email has a clear subject, a greeting, short paragraphs, one request, a thank-you and a signature (name, phone, portfolio link). Reply within a day, never type in capitals, and check the address before Send.','In the Gmail app, set the signature under Settings, your account, Mobile signature.'],['Some new Google accounts start with 5 GB until a phone number is added. Keep two copies of important work.'],['1|Files, folders and cloud storage (Drive or OneDrive)','2|Professional email: signature and etiquette'],'Your cloud folders are organised and your email signature looks professional.','c'],
+['Plan days 3–7','1. Search, shortcuts and safety',['Search smarter: quotes for an exact phrase, a minus sign to drop a word, ~site:support.microsoft.com~ to search one site, ~filetype:pdf~ for documents. Prefer official help pages, use Wikipedia for background, and confirm facts in two sources.','Laptop shortcuts: ~Ctrl+C~ copy, ~Ctrl+V~ paste, ~Ctrl+X~ cut, ~Ctrl+Z~ undo, ~Ctrl+S~ save, ~Ctrl+F~ find, ~Ctrl+A~ select all. Practise typing 10 minutes a day with a free typing tutor.','Use a long, unique password for every site and keep them in a password manager. Turn on 2-Step Verification: Google Account, Security & sign-in, 2-Step Verification.','Passkeys protect best against phishing. Text-message codes can be stolen by SIM-swap attacks, so prefer Google prompts or an authenticator app. Save backup codes and keep your recovery email and phone current.'],['Never share a verification code or tap a surprise link that says “verify your account”.'],['3|Smart searching and online research','4|Keyboard shortcuts and typing practice','7|Passwords, 2FA and staying safe online'],'You can organise folders, send a professional email and use five shortcuts (the Week 1 check).','c'],
+['Plan days 8–10','2. Word: text, styles, contents',['Home tab: font, size, bold, colour. Paragraph settings control alignment, line spacing (1.15 or 1.5 for reports) and space before and after. Make gaps with spacing, not the Enter key.','Use styles, not hand formatting: select a heading and choose Heading 1, 2 or 3. To restyle all headings, format one, right-click its style and choose Update Heading to Match Selection.','Automatic table of contents: References, Table of Contents. It is built from Heading 1–3. After editing, click it and choose Update Table: page numbers only, or the entire table. A manual table never updates itself.'],['Word for the web can update a table of contents but not create one. If your phone app lacks the option, build it on a laptop. Missing headings? They must use Heading styles, not just bold text.'],['8|Formatting text, paragraphs and spacing','9|More practice','10|Styles, headings and automatic table of contents'],'You can restyle every heading in one move and refresh a table of contents.','w'],
+['Plan days 11–15','2. Word: tables, pictures, headers',['Tables (Insert, Table) are for data, not page layout; give them a header row. Pictures (Insert, Pictures): set Wrap Text and add alt text.','Layout tab: margins (normal is 2.54 cm), orientation, A4 size, columns, page breaks. A section break lets parts of a document have different layouts and numbering.','Headers and footers: double-click the top or bottom margin, or Insert, Header or Footer. Insert, Page Number adds numbers. Tick Different First Page to keep the cover clean.','Roman numerals for front pages or numbering that restarts: add a section break, turn off Link to Previous, then Format Page Numbers.'],['Word for the web cannot insert section breaks. Use the app or a laptop for numbering schemes.'],['11|Tables, images and page layout','14|More practice','15|Headers, footers and page numbers'],'You can number a report from its first content page and leave the cover blank.','w'],
+['Plan days 16–18','2. Word: merge, review, PDF',['Mail merge makes many personal letters from one template: Mailings, Start Mail Merge, Letters; Select Recipients (an Excel list works); Insert Merge Field; Preview Results; Finish & Merge.','Mail merge needs desktop Word on Windows or Mac. Word for the web keeps an existing merge but cannot create or run one, and Android and iPhone have no Mailings tab. Do this lesson on a laptop.','Save a finished layout as a Word Template (.dotx) for CVs, invoices and letters.','Track Changes: Review, Track Changes. Accept or Reject each edit. Comments are separate from tracked changes. The No Markup view only hides edits, so accept or reject all and delete comments before sharing. It works on Word for iPhone, iPad and the web.','PDF on Android: File, Print, then choose PDF (Save As offers only .docx). On a laptop: File, Save As, PDF.'],[],['16|Mail merge and templates','17|More practice','18|Track changes, comments and PDF export'],'You can merge a template with a list, review edits and send a clean PDF.','w'],
+['Plan day 21','2. Word: CV, letter, report',['CV: one or two pages, one plain font (Calibri or Arial, 10–11 pt), real headings, no tables or pictures that confuse applicant-tracking software. Order: name and contacts, profile, skills, projects or experience, education, portfolio and GitHub links.','Cover letter: one page. Greet by name, say why this role in two or three sentences, give two proof points, close politely. Save both as PDF, for example ~YourName_CV.pdf~.','Deliverable, a 10-page report: title page, automatic table of contents, Heading 1–3, header with the title, page numbers, one table, one captioned picture. Run Spelling and Grammar, then read it aloud.'],[],['21|Build your CV and cover letter; hand in CV, cover letter and the 10-page report'],'Your CV, letter and report are saved as DOCX and PDF in the portfolio folder.','w'],
+['Plan days 43–46','3. PowerPoint: design and master',['Design rules: one idea per slide, six lines or fewer, large text (24 pt or more), strong contrast, two fonts at most, plenty of white space.','Slide Master (View, Slide Master) controls fonts, colours, logos and placeholders for every slide, so edit it once. Themes set the look; save a finished design as a template (.potx).','One chart, one message. Use a clear picture, and a simple transition or Appear animation only to guide attention.'],['If you need more than six lines, split the slide.'],['43|Slide design rules','45|Slide master, themes and templates','46|Charts, images and simple animation'],'You can restyle a whole deck from the Slide Master.','p'],
+['Plan days 49–50','3. PowerPoint: present well',['Speaker notes go in the Notes pane under each slide. Presenter View shows your notes on your screen while the audience sees only the slides.','Slide Show, Rehearse Timings records the time per slide and in total. Timings are off by default: tick Use Timings to play them, clear it if slides advance on their own.','PowerPoint for the web has Speaker Coach (Rehearse with Coach) with a report on pace, filler words and more. Sign in with a Microsoft account.','Aim for about one minute per slide, open with the answer and finish with one clear next step.'],[],['49|Presenting: timing and speaker notes','50|More practice'],'You can deliver ten slides in ten minutes using notes only as prompts.','p'],
+['Plan days 51–52','3. Canva: flyers and brochures',['Microsoft retired Publisher in October 2026 and Paint 3D is discontinued, so design in Canva, Word or PowerPoint.','Set the real size first: an A5 flyer is 148 × 210 mm. Use one focal point, two or three colours, two fonts, contact details and one call to action.','Printing: turn on Show print bleed, run backgrounds to the edge and keep text inside the margin. Download as PDF with the Print preset and switch on crop marks and bleed. A 3 mm bleed makes A5 become 154 × 216 mm.','Use images of about 300 dpi at print size. Choose PDF Print, not PDF Standard or PNG.'],['Without bleed, a slightly crooked cut shows white paper at the edge.'],['51|Canva for flyers and brochures','52|Project: 10-slide deck, A5 flyer and brochure'],'You can export a flyer PDF with bleed and crop marks.','p'],
+['Plan days 53–57','4. Databases: tables and keys',['A database keeps organised data in tables. A table is like a sheet: each row is a record and each column is a field.','A primary key uniquely identifies a row (student ID, order number). A foreign key points to another table’s primary key and builds the relationship, for example ~Orders.customer_id~ to ~Customers.id~.','One customer has many orders (one-to-many). Many-to-many links need a joining table.','Normalisation, from Edgar Codd (1970–71): 1NF means one value per cell, no repeating groups, and a key. 2NF means every field depends on the whole key. 3NF means no field depends on another non-key field, so a doctor’s phone is stored once in a Doctors table. 3NF is the usual target.'],[],['53|What is a database: tables, rows, fields','56|More practice','57|Primary keys, relationships and normalisation basics'],'You can split one messy sheet into Customers and Orders tables with keys.','d'],
+['Plan days 58–60','4. Databases: queries and project',['A query asks the data a question: filter rows (unpaid orders), sort them (newest first). The idea is the same in Access, in Excel filters and in SQL: ~SELECT … WHERE … ORDER BY~.','Forms enter data safely and reports print results. Both are Access features, and Access runs only in paid desktop Office on Windows. Without it, skip the Access steps.','Phone-friendly route: Excel tables or Google Sheets, or Supabase (free) with real keys.','Mini project: Customers (id, name, phone) and Orders (id, customer_id, item, amount, date) plus one query for unpaid orders.'],[],['58|Queries: filtering and sorting','59|Forms and reports (only with desktop Office)','60|Build a mini customer-orders database'],'Someone can add a customer and an order, and you can list every unpaid order.','d'],
+['The end','Sources and notes',['Microsoft Support: table of contents, mail merge, Track Changes, headers and page numbers, mobile PDF, PowerPoint rehearsal. Microsoft Learn: normalisation.','Google Account Help: 2-Step Verification and passkeys. Cloud-storage comparisons (TechRepublic, 2026).','Canva and print-shop guides: bleed and PDF Print. Wikipedia: database normalisation.','Instagram, Facebook and WhatsApp sizes belong to the later design topics (Photoshop social graphics), so they are not here.','Websites change, so check the Microsoft and Google help pages for current steps.'],[],[],'','c'],
+['The end','Finished!',[],[],[],'']];
+const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),F=s=>E(s).replace(/~([^~]+)~/g,'<code>$1</code>');
+const H=h=>h?`<h3>${h}</h3>`:'';
+const CFG={"app": "Computer and Microsoft Office", "done": "You finished computer basics, Word, PowerPoint, Canva and database basics.", "next": "2. Command Line, Linux and YAML", "href": null};
+const FIN=()=>`<div class="hd"><svg class="lg"><use href="#x"/></svg><b>${CFG.app}</b><span>The end</span></div><div class="in fin"><div class="tr">🏆</div><h2>This is the end of this skill!</h2><p>${CFG.done}</p><button id="re">Celebrate again 🎉</button>${CFG.href?`<a class="nx" href="${CFG.href}">Go to the next skill: ${CFG.next} ›</a>`:`<p><b>Next skill: ${CFG.next}</b><br>Open it as soon as it is added to your app.</p>`}</div>`;
+function boom(){const b=document.getElementById('cf');b.innerHTML='';for(let i=0;i<80;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360} 90% 60%);animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.7}s`;b.appendChild(e)}setTimeout(()=>{b.innerHTML=''},6000)}
+const AP={c:['Computer &amp; Email','#2f6f8f','✓'],w:['Microsoft Word','#185abd','W'],p:['PowerPoint &amp; Canva','#c43e1c','P'],d:['Database basics','#8a2b3a','A']};
+const LG=a=>{const[n,c,l]=AP[a]||AP.c;return `<svg class="lg" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="7" fill="${c}"/><text x="16" y="23" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#fff">${l}</text></svg><b>${n}</b>`};
+const bk=document.getElementById('book'),ft=document.getElementById('ft');
+P.forEach(([r,t,k,w,d,c,a],i)=>{
+ const s=document.createElement('section');s.className='pg';
+ s.innerHTML=i==P.length-1?FIN():`<div class="hd">${LG(a)}<span>${r}</span></div><div class="in"><h2 class="ti">${t}</h2>${H(i<9?'Key ideas':'')}<ul>${k.map(x=>'<li>'+F(x)+'</li>').join('')}</ul>${w.length?H('Watch out')+'<div class="w">'+w.map(F).join('<br>')+'</div>':''}${d.length?H('Day guide')+d.map(x=>{const[a,b]=x.split('|');return `<div class="d"><b>Day ${a}</b><span>${F(b)}</span></div>`}).join(''):''}${c?H('Check yourself')+'<div class="c">✓ '+F(c)+'</div>':''}</div>`;
+ bk.insertBefore(s,ft)});
+const pgs=[...bk.querySelectorAll('.pg')],N=pgs.length,lb=document.getElementById('lb'),pb=document.getElementById('pb');
+let cur=0;
+const show=()=>{lb.textContent=cur?`Page ${cur} of ${N-1} · ${P[cur-1][1].replace(/^\d+\.\s/,'')}`:'Cover · swipe to open';pb.style.width=cur/(N-1)*100+'%'};
+function go(n){n=Math.max(0,Math.min(N-1,n));if(n==cur)return;
+ pgs.forEach((p,i)=>{const was=p.classList.contains('t'),is=i<n;if(was!=is){p.style.zIndex=99;setTimeout(()=>p.style.zIndex=is?i:N-i,950)}p.classList.toggle('t',is);p.classList.toggle('on',i==n)});
+ cur=n;show();if(cur==N-1)setTimeout(boom,700)}
+pgs.forEach((p,i)=>p.style.zIndex=N-i);pgs[0].classList.add('on');show();
+let sx=null;
+bk.onpointerdown=e=>{sx=e.clientX};bk.onpointercancel=()=>{sx=null};
+bk.onpointerup=e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(d>50)go(cur+1);else if(d<-50)go(cur-1)};
+document.getElementById('nx').onclick=()=>go(cur+1);document.getElementById('pv').onclick=()=>go(cur-1);
+onkeydown=e=>{if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)};
+document.getElementById('re').onclick=boom;
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
