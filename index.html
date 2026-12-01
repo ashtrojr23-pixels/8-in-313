@@ -1,107 +1,144 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f3d26">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Excel Book">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11141c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-180.png">
-<title>Excel Study Notes: the 36-Day Program</title>
+<title>The Skills Book</title>
 <style>
-:root{--bg:#0a2a1b;--paper:#f2f8f4;--ink:#16251d;--grid:rgba(33,115,70,.09);--ok:#dcf1e4;--warn:#fff1cf;--deep:#0f3d26;--g:#217346;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04100a;--paper:#13221a;--ink:#e6f1ea;--grid:rgba(120,220,170,.07);--ok:#173a2a;--warn:#3a3016;--deep:#0a2418;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#04100a;--paper:#13221a;--ink:#e6f1ea;--grid:rgba(120,220,170,.07);--ok:#173a2a;--warn:#3a3016;--deep:#0a2418;color-scheme:dark}
-html,body{height:100%;margin:0}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-#book{position:relative;height:100%;max-width:520px;margin:0 auto;perspective:1600px;overflow:hidden;touch-action:pan-y}
-.pg{position:absolute;inset:0 0 56px;background:var(--paper);transform-origin:100% 50%;transition:transform .9s cubic-bezier(.55,.05,.25,1);backface-visibility:hidden;display:flex;flex-direction:column;box-shadow:inset 10px 0 16px -12px rgba(0,0,0,.5)}
-.pg.t{transform:rotateY(180deg)}
-.hd{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--deep);color:#fff}
-.hd span{margin-left:auto;font-size:13px;opacity:.85}
-.lg{width:28px;height:28px;flex:none}
-.in{flex:1;overflow-y:auto;padding:16px 18px 28px;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/56px 100%}
-.ti{position:relative;margin:4px 6px 18px 0;padding:12px 14px;font:700 25px/1.15 Georgia,"Times New Roman",serif;color:#fff;background:var(--g);outline:2px solid var(--g);outline-offset:4px}
-.ti:after{content:"";position:absolute;right:-7px;bottom:-7px;width:9px;height:9px;background:var(--g);border:2px solid var(--paper)}
-.pg.on .ti{animation:sel .8s .5s both}
-@keyframes sel{from{clip-path:inset(-10px 100% -10px -10px)}to{clip-path:inset(-10px -10px -10px -10px)}}
-h3{margin:16px 0 8px;padding-left:9px;border-left:4px solid var(--g);font:700 16px Georgia,serif}
-ul{margin:0;padding:0;list-style:none}
-li{position:relative;padding:0 0 9px 18px}
-li:before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;background:var(--g)}
-code{font:600 13px ui-monospace,Menlo,Consolas,monospace;background:var(--ok);padding:1px 5px;border-radius:3px}
-.w,.c{padding:10px 12px;border-radius:4px}
-.w{background:var(--warn);border-left:4px solid #e0a82e}
-.c{background:var(--ok);font-weight:600}
-.d{display:flex;gap:10px;align-items:baseline;padding:3px 0}
-.d b{flex:none;min-width:54px;text-align:center;background:var(--g);color:#fff;border-radius:3px;font-size:12px;padding:2px 4px}
-.cv{background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(160deg,#1e8c55,#0b3322);transition-duration:1.3s;justify-content:center;align-items:center;text-align:center;color:#fff;padding:24px}
-.cv .lg{width:104px;height:104px;margin-bottom:8px}
-.cv .ti{background:#fff;color:var(--deep);outline-color:#fff;font-size:32px;margin:18px 10px 14px}
-.cv .ti:after{background:#fff;border-color:#0b3322}
-.cv h2{margin:0;font:400 20px Georgia,serif}
-.hint{margin-top:44px;font-weight:600;animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateX(10px)}}
-#ft{position:absolute;inset:auto 0 0;height:56px;background:var(--deep);color:#fff;display:flex;align-items:center;gap:4px;padding:0 6px;z-index:200}
-#ft button{width:46px;height:46px;border:0;background:none;color:#fff;font-size:30px;cursor:pointer;border-radius:50%}
-#ft button:focus-visible{outline:2px solid #5fd39a}
-#lb{flex:1;text-align:center;font-weight:600;font-size:14px;line-height:1.25}
-#pb{position:absolute;top:0;left:0;height:3px;background:#5fd39a;transition:width .6s}
-#cf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:150}
-#cf i{position:absolute;top:-16px;width:9px;height:15px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
-.fin{text-align:center;padding-top:28px}
-.tr{font-size:88px;line-height:1.1}
-.pg.on .tr{animation:pop 1s .6s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
-.fin h2{font:700 28px/1.2 Georgia,serif;margin:10px 0}
-.fin button,.fin .nx{display:block;box-sizing:border-box;width:100%;max-width:340px;margin:14px auto 0;padding:14px;border:0;border-radius:8px;background:var(--g);color:#fff;font:700 16px system-ui;text-decoration:none}
-.fin .nx{background:var(--deep)}
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#1b1f2a;font-family:Georgia,'Times New Roman',serif;color:#2a2a2a;overflow:hidden;touch-action:pan-y}
+#app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#top{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px;background:#11141c;min-height:54px}
+.tile{width:36px;height:36px;border-radius:10px;color:#fff;font:700 14px system-ui,sans-serif;display:grid;place-items:center;box-shadow:0 2px 8px #0008;animation:pop .6s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes pop{from{transform:scale(0) rotate(-120deg)}to{transform:none}}
+#book{flex:1;position:relative;margin:10px 12px;perspective:1500px}
+.pg{position:absolute;inset:0;background:linear-gradient(100deg,#e9dfc6,#fbf6e9 8%);border-radius:6px 16px 16px 6px;border-left:7px solid var(--c);box-shadow:0 8px 28px #000b;padding:18px 18px 14px 20px;overflow-y:auto;transform-origin:left center;backface-visibility:hidden;transition:transform .8s cubic-bezier(.6,.05,.25,1),opacity .8s}
+.pg.prev{transform:rotateY(-115deg);opacity:0;pointer-events:none}
+.pg.next{transform:translateX(24px) scale(.96);opacity:0;pointer-events:none}
+.pg.cur{transform:none;opacity:1}
+h1{font-size:25px;line-height:1.3;margin:2px 0 14px}
+h1 span{background:linear-gradient(transparent 56%,var(--h) 56%);padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:#111}
+h2{font:700 12px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+ul{list-style:none}
+li{position:relative;padding:0 0 10px 24px;font-size:16.5px;line-height:1.5}
+li:before{content:'✦';position:absolute;left:0;color:var(--c)}
+.do{margin-top:6px;padding:11px 13px;border-radius:12px;background:var(--h);font:600 14px/1.4 system-ui,sans-serif;color:#1b1b1b}
+.big{font:800 70px/1 system-ui,sans-serif;color:var(--c);opacity:.9;animation:pop .8s backwards}
+.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 30% 20%,#34508f,#141a33 70%);color:#fff;border-left-color:#d4af37}
+.cover h1 span{color:#fff;background:linear-gradient(transparent 60%,#d4af3799 60%)}
+.cover h1{font-size:34px;animation:rise 1.2s .3s backwards}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+.hint{margin-top:26px;font:14px system-ui,sans-serif;opacity:.85;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.btn{display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;background:var(--c);color:#fff;font:700 16px system-ui,sans-serif;text-align:left}
+.end{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.end .big{font-size:84px;animation:bounce 1s infinite}
+@keyframes bounce{50%{transform:translateY(-14px) rotate(8deg)}}
+.end .btn{text-align:center;max-width:300px}
+#foot{padding:6px 12px 10px;background:#11141c;color:#cfd6e6;font:12px system-ui,sans-serif}
+#bar{height:5px;border-radius:5px;background:#2a3042;overflow:hidden;margin-bottom:6px}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4aa3ff,#d4af37);transition:width .6s}
+#nav{display:flex;align-items:center;gap:10px}#lbl{flex:1;text-align:center;line-height:1.3}
+#nav button{width:44px;height:38px;border:0;border-radius:10px;background:#252b3d;color:#fff;font-size:22px}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:9}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="x" viewBox="0 0 32 32"><rect x="10" y="3" width="20" height="26" rx="3" fill="#33c481"/><path d="M20 9h10M20 16h10M20 23h10" stroke="#107c41" stroke-width="2"/><rect x="2" y="7" width="18" height="18" rx="3" fill="#107c41"/><path d="M7.5 11.5l8 9m0-9l-8 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol></svg>
-<div id="book">
-<div class="pg cv"><svg class="lg"><use href="#x"/></svg><div>Microsoft Excel</div><h1 class="ti">Excel Study Notes</h1><h2>The 36-Day Program</h2><div class="hint">Swipe left to right to open ›</div></div>
-<div id="cf"></div><div id="ft"><div id="pb"></div><button id="pv" aria-label="Previous page">‹</button><div id="lb"></div><button id="nx" aria-label="Next page">›</button></div>
-</div>
+<div id="app"><header id="top"></header><main id="book"></main>
+<footer id="foot"><div id="bar"><i></i></div><div id="nav"><button id="pv">‹</button><div id="lbl"></div><button id="nx">›</button></div></footer></div>
+<canvas id="cf"></canvas>
 <script>
-const P=[
-['Warm-up','0. Before you start',['Read a topic first, then do that day’s task. The notes follow the Excel days in your Daily Plan, not calendar days.','Excel is Microsoft’s spreadsheet editor for Windows, Mac, Android, iOS and iPadOS: a grid of cells in lettered columns and numbered rows. It reached Mac in 1985 and Windows in 1987.','On Android screens up to 10.1 inches, core editing is free. Pivot styles, layouts and chart elements need Microsoft 365.','XLOOKUP is missing from Excel 2016 and 2019. Use VLOOKUP or INDEX/MATCH there.','Google Sheets is a free alternative that teaches the same ideas.'],[],[],''],
-['Days 1–3','1. Getting started',['A file is a workbook of worksheets (the tabs). A cell is named by column letter then row number: ~B3~. A range is a block like ~A1:A10~.','Columns run A to XFD (16,384) and rows 1 to 1,048,576.','The formula bar shows what is really in a cell. Number formats change how a value looks, not the value.','The fill handle is the small square at a cell’s bottom-right corner. Drag it to copy or continue a pattern.'],['Typing “KES 500” makes text that formulas ignore. Type 500 and format as currency.','Format phone columns as Text first, or 0712… loses its zero.','Never merge cells inside a data table: it breaks sorting and filtering.'],['1|Install the app; explore cells, sheets, saving','2|Type and format data','3|Build a monthly budget table'],'You can explain B3, apply currency and date formats, and fill a column with the handle.'],
-['Days 4–7','2. Basic formulas',['Every formula starts with =. Brackets change the order: ~=5+2*3~ is 11, ~=(5+2)*3~ is 21.','Core functions: ~SUM~ ~AVERAGE~ ~MIN~ ~MAX~ ~COUNT~ (numbers) ~COUNTA~ (non-empty) ~ROUND(number, digits)~.','Relative references shift when copied. ~$A$1~ never changes; ~A$1~ and ~$A1~ lock only the row or column.','Keep rates in their own cell: ~=B2*$F$1~ copies down and still points at F1. On a phone, type the $ yourself (F4 is laptop only).'],['~#DIV/0!~ divided by zero or empty. ~#NAME?~ misspelt function. ~#VALUE!~ text where a number belongs.'],['4|SUM, AVERAGE, MIN, MAX on a price list','5|COUNT, COUNTA, ROUND, fill handle','6|Relative vs absolute with the fee calculator','7|Price list with totals and discounts'],'You can predict why a copied formula changed and fix it with a dollar sign.'],
-['Days 8–12','3. Logic and text',['~IF(test, if_true, if_false)~. Text results go in quotes. ~AND~ needs all tests true, ~OR~ at least one, ~NOT~ flips one.','Nested IF handles more than two outcomes, but test order matters. Try ~IFS~ or a lookup table instead.','~IFERROR(formula, message)~ swaps an error for a readable note. Add it only once the formula works.','~LEFT~ ~RIGHT~ ~MID~ ~LEN~; ~SEARCH~ ignores capitals, ~FIND~ does not. ~TRIM~ and ~CLEAN~ tidy text; ~UPPER~ ~LOWER~ ~PROPER~ fix case.','Join with ~&~, ~CONCAT~ or ~TEXTJOIN~. Split with Text to Columns (Data tab) or ~TEXTSPLIT~ in Microsoft 365.'],[],['8|IF; Paid/Unpaid and Pass/Fail columns','9|AND, OR, nested IF','10|IFERROR','11|LEFT, RIGHT, MID, LEN, TRIM, UPPER, PROPER','12|CONCAT, TEXTJOIN, Text to Columns'],'You can write an IF with AND, explain why test order matters, and split a full name.'],
-['Days 13–16','4. Lookups',['~VLOOKUP(value, table, col, FALSE)~ searches the first column and returns from the right. FALSE means exact match. Lock the table with $.','~#N/A~ means no exact match. Hidden spaces and numbers stored as text cause misses: use TRIM and CLEAN.','~=INDEX(return_range, MATCH(value, lookup_range, 0))~ works like VLOOKUP, looks left, and survives inserted columns.','~XLOOKUP(value, lookup, return, [if_not_found])~ is exact by default, looks either way and shows your own message. Not in Excel 2016/2019.'],[],['13|VLOOKUP exact match on a student list','14|INDEX and MATCH','15|XLOOKUP vs VLOOKUP, and when each breaks','16|Auto-fill a service price from a table'],'You can look up a price, explain why FALSE matters, and show a friendly message when nothing is found.'],
-['Days 17–20','5. Sort, filter, clean',['Keep one header row and no blank rows or columns. Freeze Panes (View) keeps headers in sight.','Remove Duplicates deletes for good, so copy the data first. To only look, highlight them with Conditional Formatting or use ~=COUNTIF($A$2:$A$400,A2)>1~.','Drop-downs: Data Validation, Allow List, type ~Paid,Pending,Overdue~, and pick the Stop alert.','Conditional formatting colours by rule. Overdue and unpaid: ~=AND($F2<>"Paid",$E2<TODAY())~.','Clean lists with TRIM, CLEAN, PROPER, Text to Columns and Find and Replace. Always work on a copy.'],[],['17|Sort, filter, freeze panes','18|Duplicates, find and replace, drop-downs','19|Conditional formatting for overdue and top scores','20|Clean a messy list of names and phones'],'You can build a Paid/Pending/Overdue drop-down and clean a list safely.'],
-['Days 21–23','6. COUNTIFS and SUMIFS',['~COUNTIF~ and ~SUMIF~ use one condition. ~COUNTIFS~ and ~SUMIFS~ use several, and all must be true.','~SUMIF(range, criteria, sum_range)~ but ~SUMIFS(sum_range, range1, criteria1, …)~: the range to add moves to the front.','Up to 127 pairs, all ranges the same size. Text criteria need quotes; join an operator to a cell with &, as in ~">"&A6~.','~=SUMIFS(D2:D500,B2:B500,"HELB",C2:C500,"Dec")~ totals December HELB fees.'],['Getting 0? Check quotes, hidden spaces and numbers stored as text.'],['21|COUNTIF and SUMIF','22|COUNTIFS and SUMIFS','23|Monthly income summary by service'],'You can total one service in one month and explain the argument order.'],
-['Days 24–28','7. PivotTables and charts',['~Ctrl+T~ makes an Excel Table that grows with your data.','A PivotTable summarises long data. Insert, PivotTable, then drag fields into Rows, Columns, Values and Filters. Refresh after changing the source. Slicers filter with buttons; dates can be grouped by month.','Line charts show trends, column charts compare, bar charts suit long labels, pie charts suit about seven parts or fewer. Always title the chart and label the axes.','A dashboard puts key figures on top, two or three charts below, slicers beside them, all on one screen.'],['On phones, customising pivot and chart elements needs a subscription. Use a laptop or Google Sheets for those days.'],['24|Turn data into an Excel Table','25|First PivotTable','26|Filters, slicers, date grouping','27|Charts, and choosing the right one','28|Dashboard sheet'],'You can answer “income per service per month” and turn it into a chart a client could read.'],
-['Days 29–36','8. Project: Tribridge tracker',['Four sheets: Clients (ID, name, phone as Text, service, date, fee, paid, balance, status), Services (standard fees), Summary (SUMIFS by service and month), Dashboard (PivotTable and two charts).','Build in: drop-downs, Balance = Fee − Paid, Status with IF, fees by lookup, conditional formatting, SUMIFS totals, protected formula cells, PDF export.'],['This file holds clients’ personal details. Collect only what you need, add a password, and remove names and ID numbers when practising.'],['29|Plan columns, drop-downs, rules','30|Build the sheet with validation','31|Payment and balance formulas','32|Services sheet and price lookup','33|Monthly summary with SUMIFS','34|PivotTable and two charts','35|Print setup, protection, PDF','36|Review, fix, write a how-to note'],'Someone else can add a client and see correct balances and totals without asking you.'],
-['Cheat sheet','Quick reference',['Maths: ~SUM~ ~AVERAGE~ ~MIN~ ~MAX~ ~COUNT~ ~COUNTA~ ~ROUND~','Decisions: ~IF~ ~AND~ ~OR~ ~NOT~ ~IFS~ ~IFERROR~','Text: ~LEFT~ ~RIGHT~ ~MID~ ~LEN~ ~TRIM~ ~CLEAN~ ~UPPER~ ~LOWER~ ~PROPER~ ~SEARCH~ ~FIND~ ~TEXTJOIN~','Lookups: ~VLOOKUP~ ~INDEX/MATCH~ ~XLOOKUP~','By condition: ~COUNTIF(S)~ ~SUMIF(S)~','Laptop keys: ~F4~ cycles $ types, ~Ctrl+T~ table, ~Ctrl+Z~ undo, ~Alt+=~ AutoSum','Tabs: Data (sort, duplicates, validation, Text to Columns), Home (conditional formatting, formats), Insert (PivotTable, charts)'],[],[],''],
-['The end','Sources',['Microsoft Support supplies most function details.','Wikipedia: Microsoft Excel and Pivot table.','Google Docs Editors Help: pivot tables and Sheets tasks.','GCFGlobal free Excel lessons, University of York spreadsheet guide, Vertex42, TechRepublic, ExcelIsFun on YouTube.','Free practice: Microsoft’s “Get started with Formulas” workbook, good for days 4–7.','Websites change, so use the links in your Word file to check current steps.'],[],[],''],['The end','Finished!',[],[],[],'']];
-const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),F=s=>E(s).replace(/~([^~]+)~/g,'<code>$1</code>');
-const H=h=>h?`<h3>${h}</h3>`:'';
-const CFG={"app": "Microsoft Excel", "done": "You finished the Excel notes: all 36 Excel days.", "next": "Computer basics, Word, PowerPoint and Databases", "href": "office.html"};
-const FIN=()=>`<div class="hd"><svg class="lg"><use href="#x"/></svg><b>${CFG.app}</b><span>The end</span></div><div class="in fin"><div class="tr">🏆</div><h2>This is the end of this skill!</h2><p>${CFG.done}</p><button id="re">Celebrate again 🎉</button>${CFG.href?`<a class="nx" href="${CFG.href}">Go to the next skill: ${CFG.next} ›</a>`:`<p><b>Next skill: ${CFG.next}</b><br>Open it as soon as it is added to your app.</p>`}</div>`;
-function boom(){const b=document.getElementById('cf');b.innerHTML='';for(let i=0;i<80;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360} 90% 60%);animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.7}s`;b.appendChild(e)}setTimeout(()=>{b.innerHTML=''},6000)}
-const bk=document.getElementById('book'),ft=document.getElementById('ft');
-P.forEach(([r,t,k,w,d,c],i)=>{
- const s=document.createElement('section');s.className='pg';
- s.innerHTML=i==P.length-1?FIN():`<div class="hd"><svg class="lg"><use href="#x"/></svg><b>Microsoft Excel</b><span>${r}</span></div><div class="in"><h2 class="ti">${t}</h2>${H(i<9?'Key ideas':'')}<ul>${k.map(x=>'<li>'+F(x)+'</li>').join('')}</ul>${w.length?H('Watch out')+'<div class="w">'+w.map(F).join('<br>')+'</div>':''}${d.length?H('Day guide')+d.map(x=>{const[a,b]=x.split('|');return `<div class="d"><b>Day ${a}</b><span>${F(b)}</span></div>`}).join(''):''}${c?H('Check yourself')+'<div class="c">✓ '+F(c)+'</div>':''}</div>`;
- bk.insertBefore(s,ft)});
-const pgs=[...bk.querySelectorAll('.pg')],N=pgs.length,lb=document.getElementById('lb'),pb=document.getElementById('pb');
-let cur=0;
-const show=()=>{lb.textContent=cur?`Page ${cur} of ${N-1} · ${P[cur-1][1].replace(/^\d+\.\s/,'')}`:'Cover · swipe to open';pb.style.width=cur/(N-1)*100+'%'};
-function go(n){n=Math.max(0,Math.min(N-1,n));if(n==cur)return;
- pgs.forEach((p,i)=>{const was=p.classList.contains('t'),is=i<n;if(was!=is){p.style.zIndex=99;setTimeout(()=>p.style.zIndex=is?i:N-i,950)}p.classList.toggle('t',is);p.classList.toggle('on',i==n)});
- cur=n;show();if(cur==N-1)setTimeout(boom,700)}
-pgs.forEach((p,i)=>p.style.zIndex=N-i);pgs[0].classList.add('on');show();
-let sx=null;
-bk.onpointerdown=e=>{sx=e.clientX};bk.onpointercancel=()=>{sx=null};
-bk.onpointerup=e=>{if(sx==null)return;const d=e.clientX-sx;sx=null;if(d>50)go(cur+1);else if(d<-50)go(cur-1)};
-document.getElementById('nx').onclick=()=>go(cur+1);document.getElementById('pv').onclick=()=>go(cur-1);
-onkeydown=e=>{if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)};
-document.getElementById('re').onclick=boom;
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const S=[
+{n:"Computer & Microsoft Office",c:"#2b579a",ic:[["W","#2b579a"],["X","#217346"],["P","#d24726"],["A","#a4373a"],["Cv","#7d2ae8"]],
+intro:"Office skills open doors to admin, data-entry, support and office jobs. Master these first; everything else builds on them.",
+p:[["Computer, Internet & Email","Keep cloud folders (Drive/OneDrive): one folder per topic, clear names like 2026-12_CV.docx|Professional email: clear subject, greeting, short body, signature, one request per email|Search smart: quotes for exact phrases, minus to exclude a word, site: to limit; always check source and date|Shortcuts: Ctrl+C/V/X/Z/S/F, Alt+Tab, Win+D|Security: long unique passwords, a password manager, 2FA on your email first","Organised folders + email signature"],
+["Microsoft Word","Use Styles (Heading 1/2), not manual bold; Styles power the automatic table of contents|Page layout: margins, 1.15 line spacing, page and section breaks|Tables for data, never spaces to line things up|Insert tab: headers, footers, page numbers|Mail merge: one letter + one list = many personalised letters|Review tab: Track Changes and Comments; export PDF to send|CV: one page, clear sections, achievements with numbers","CV, cover letter, 10-page report with contents"],
+["Microsoft Excel","Every formula starts with =; ranges look like A1:A10|Core functions: SUM, AVERAGE, MIN, MAX, COUNT, IF, AND, OR|A1 changes when copied; $A$1 stays fixed (F4 toggles)|XLOOKUP (or VLOOKUP / INDEX-MATCH) fetches data from another table|Format as Table (Ctrl+T) for sort, filter, auto-growing formulas|PivotTable summarises thousands of rows in seconds; add charts|Conditional formatting + Data Validation (drop-downs) reduce errors|Common errors: #DIV/0!, #N/A, #REF!, #NAME?","Budget workbook + sales tracker with PivotTable"],
+["PowerPoint, Canva & design","One idea per slide, big fonts (24pt+), high contrast|Slide Master keeps fonts and logo consistent|Charts beat tables; images beat walls of bullets|Rehearse with speaker notes and timing|Canva: start from a template, keep 2 fonts and 3 colours, export PDF/PNG|Microsoft Publisher is retired (Oct 2026): design flyers and brochures in Canva or Word","10-slide deck + flyer"],
+["Database basics","A database stores data in tables: rows = records, columns = fields|Primary key identifies a row; foreign key links to another table|One-to-many is the most common relationship (one customer, many orders)|Normalisation: store each fact only once|Queries filter and combine tables; Access needs paid Windows desktop Office, so practise the ideas in Sheets or Supabase","Mini customer-orders database"]]},
+{n:"Command Line, Linux & YAML",c:"#1f8a4c",ic:[[">_","#222"],["🐧","#e8a200"],["G","#f05133"],["Y","#cb171e"]],
+intro:"The command line is how developers and IT staff really control computers and servers. Learn it on your phone with Termux.",
+p:[["Command line basics","pwd shows where you are; ls lists files; cd moves (cd .. goes up)|mkdir and touch create; cp copies; mv moves or renames; rm deletes forever (no recycle bin)|cat, less, head, tail read files|grep searches inside files; find searches for files|command --help or man command shows help; Tab auto-completes|Termux gives you a real Linux terminal on Android","OverTheWire Bandit levels 0–10"],
+["Linux fundamentals","Layout: /home, /etc, /var, /usr, /bin|Permissions rwx for owner, group, others: chmod 755 file; chown changes owner|Packages: apt (Ubuntu/Debian) or pkg (Termux)|ps, top, kill manage processes|Pipes | chain commands; > writes a file, >> appends|SSH connects to remote machines; never share your private key|Environment variables hold settings and secrets","Your 20-command cheat-sheet"],
+["Shell scripting","Start with #!/bin/bash then chmod +x script.sh|Variables name=value, use $name; read gets input|if … then … fi, for and while loops|Functions and arguments $1 $2|cron schedules jobs: minute hour day month weekday command|Test scripts on copies before deleting or moving files","5 useful scripts"],
+["Windows CMD & PowerShell","dir, cd, copy, move, del, mkdir|ipconfig, ping, tracert, netstat for networking|tasklist and taskkill manage programs; systeminfo describes the PC|.bat files run commands in sequence|PowerShell is the modern, more powerful Windows shell","A batch file for a daily task"],
+["Git & GitHub","git init, add, commit record snapshots of your work|Branches let you experiment safely; merge brings them together|git clone, push, pull sync with GitHub|Pull requests propose changes for review|.gitignore keeps secrets out; never commit API keys","Repo with a branch and a pull request"],
+["YAML & GitHub Actions","YAML uses spaces (never tabs), key: value, and - for lists|Workflows live in .github/workflows/*.yml|Anatomy: name, on (trigger), jobs, runs-on, steps|Secrets (repo Settings) keep keys out of code; use secrets.NAME in the file|Matrix runs a job on many versions; cache speeds builds; artifacts save outputs like an APK","Write your own APK workflow"]]},
+{n:"Python Programming",c:"#3776ab",ic:[["Py","#3776ab"],["VS","#007acc"],["Jn","#f37626"]],
+intro:"Python is the most useful first language: automation, data, AI, web. Use Pydroid 3 on your phone, VS Code on a laptop.",
+p:[["Setup & basics","print(), variables and types: int, float, str, bool|f-strings format text: f'Hello {name}'; input() reads text|Operators: + - * / // % **|if / elif / else; for and while loops|Indentation is part of the syntax","10 beginner exercises on GitHub"],
+["Data structures","list [1,2,3] changeable; tuple (1,2) fixed; set {1,2} unique|dict {'name':'Amina'} maps key to value|Index from 0; slicing a[1:3]|Comprehensions: [x*2 for x in nums]|sorted(), len(), sum(), enumerate()","Contact book + word counter"],
+["Functions & modules","def add(a, b): return a + b|Default and keyword arguments; variables inside a function stay inside|import math; from x import y; the standard library is huge|pip install package; use a virtual environment: python -m venv .venv|Read tracebacks from the bottom up","A utility module of 10 functions"],
+["Files, errors & OOP","with open('f.txt') closes files automatically|csv and json modules read and write structured data|try / except / finally handles errors without crashing|class is a blueprint; __init__ sets attributes; self is the object|Inheritance reuses code; assert or pytest checks it works","Inventory manager saving to CSV/JSON"],
+["Libraries & APIs","requests.get(url).json() calls an API|Keep API keys in a .env file, never in code|BeautifulSoup parses HTML; respect each site’s terms|re for regular expressions; datetime for dates","Weather or currency tool"],
+["Mini-projects","Build: expense tracker, quiz game, file organiser, scraper to CSV|Read AI-generated code line by line and explain it back|Debug one of your old vibe-coded projects|Commit every project to GitHub with a README","4 finished projects"],
+["Office automation","openpyxl handles Excel; python-docx builds Word files; fpdf or reportlab makes PDFs|smtplib sends email with your SMTP credentials (store secrets safely)|Schedule with cron or GitHub Actions|Capstone: a weekly report that builds and emails itself","Self-emailing report"]]},
+{n:"Photoshop & Photo Editing",c:"#31a8ff",ic:[["Ps","#001e36"],["Pea","#18a497"]],
+intro:"Photopea is free, runs in your browser and works like Photoshop, so every skill transfers.",
+p:[["Interface, layers & selections","Screens use pixels (px); print uses about 300 DPI|Layers stack like transparent sheets: name them|Selections: marquee, lasso, magic wand, quick select; refine the edge|Cut-outs: select the subject, then add a layer mask (don’t erase)","5 background removals"],
+["Correction & retouching","Fix exposure first: Levels and Curves|Then colour: white balance, hue/saturation|Healing brush and clone stamp remove blemishes|Dodge and burn add depth; keep skin natural|Sharpen last, for the output size","6 before/after photos"],
+["Masks & blend modes","Masks: white shows, black hides; never delete pixels|Adjustment layers edit without damaging the photo|Multiply darkens, Screen lightens, Overlay adds contrast|Smart objects keep quality when resizing|Clipping masks limit a layer to the one below","Double-exposure poster"],
+["Text & layout","One headline font + one body font|Hierarchy: size, weight and colour guide the eye|Use guides and alignment; leave white space|Instagram post 1080×1080 or 1080×1350; story 1080×1920|Export JPG for photos, PNG for transparency, PDF for print","Event poster + 5 social posts"],
+["Compositing & mockups","Match light direction, colour and sharpness|Add shadows and reflections for realism|Mockups place your design on real products|YouTube thumbnail 1280×720","Product ad + 2 mockups"],
+["Portfolio projects","Make 8 finished pieces: flyer, restoration, social pack, banner|Show before/after|Export a PDF portfolio and keep the source files","8-piece portfolio"]]},
+{n:"Logo & Brand Design",c:"#e8590c",ic:[["Ink","#333"],["Fg","#a259ff"],["Cv","#7d2ae8"]],
+intro:"A logo is a promise in one glance. Learn the rules, then build full brand kits.",
+p:[["Design principles","Colour wheel: complementary, analogous, triadic; colours carry meaning|Typography: serif, sans-serif, script, display; limit to two families|Layout: grid, balance, white space|Contrast, Repetition, Alignment, Proximity|Study 10 famous logos: why are they simple and memorable?","Mood board + notes"],
+["Logo fundamentals","Types: wordmark, lettermark, symbol, emblem, combination|Start with a brief: who, what, audience, feeling|Sketch 20 thumbnails before touching the computer|A good logo works small, in black & white, and at a glance","3 briefs × 20 sketches"],
+["Vector tools","Vector = shapes made from maths; scales without losing quality (SVG)|Pen/Bezier tool draws paths; nodes and handles shape curves|Boolean operations: unite, subtract, intersect|Convert text to outlines before sending files|Free tools: Inkscape, Figma, Canva","5 redrawn logos"],
+["Logo workflow","Brief, sketch, digitise, refine, present|Deliver variations: full colour, one colour, black/white, icon only|Export SVG (master), transparent PNG, PDF for print|Name files clearly","3 complete logo packages"],
+["Brand identity kits","Palette: 1 main + 1–2 support + neutrals; note the HEX codes|Type set: heading and body|Business card (common sizes 85×55 or 90×50 mm), letterhead, social profile kit|One-page brand guide: logo rules, colours, fonts, do and don’t","2 full brand kits"]]},
+{n:"Data Analytics",c:"#0b7285",ic:[["X","#217346"],["SQL","#336791"],["Py","#3776ab"],["BI","#f2c811"]],
+intro:"Turn raw data into decisions: Excel, SQL, Python and dashboards, the toolkit of every junior analyst.",
+p:[["Foundations & advanced Excel","Workflow: Ask, Prepare, Process, Analyse, Share, Act|Clean: remove duplicates, fix types, handle blanks, trim spaces|Power Query/Sheets tools automate repeated cleaning|Mean, median, mode, standard deviation|Correlation is not causation; check outliers","Cleaned dataset + report"],
+["SQL","SELECT columns FROM table WHERE condition ORDER BY col LIMIT n|COUNT, SUM, AVG with GROUP BY and HAVING|JOIN: INNER keeps matches, LEFT keeps everything from the left table|Subqueries and CTEs (WITH) keep queries readable|Window functions: ROW_NUMBER, RANK, SUM() OVER (…)|INSERT, UPDATE, DELETE change data: always use WHERE","20 documented queries"],
+["pandas & visualisation","import pandas as pd; df = pd.read_csv('file.csv')|df.head(), df.info(), df.describe() inspect data|Filter df[df['sales']>100]; df.groupby('region')['sales'].sum()|Missing data: isna, fillna, dropna|Merge with pd.merge; chart with Matplotlib/Seaborn|Google Colab runs notebooks free in the browser","Notebook analysis"],
+["Dashboards & storytelling","Pick KPIs that answer a business question|Line = trend over time, bar = comparison, scatter = relationship; avoid 3D pies|Looker Studio is free and connects to Sheets, CSV and databases|Story: insight, evidence, recommendation","Live sales dashboard"],
+["Portfolio case studies","Three studies: business (Excel + SQL), public data (Python), dashboard|Structure: problem, data, method, findings, recommendation|Publish on GitHub with a clear README","3 case studies"]]},
+{n:"Automation, APIs & Deployment",c:"#7048e8",ic:[["API","#7048e8"],["🔑","#444"],["Sb","#3ecf8e"],["Rd","#46e3b7"]],
+intro:"You already wire services together. Now learn why it works, so you can build it safely and explain it in an interview.",
+p:[["APIs & JSON","An API is a menu of requests one program can make to another|REST: GET read, POST create, PUT/PATCH update, DELETE remove|Status codes: 200 OK, 201 created, 400 bad request, 401/403 not allowed, 404 not found, 429 too many requests, 500 server error|JSON = keys and values; parse safely|Respect rate limits; retry on errors|AI APIs (Google AI Studio, OpenRouter): keep keys secret and set limits","Client for 3 APIs"],
+["OAuth & secrets","OAuth lets an app act for you without your password|Flow: user consents, app gets a code, swaps it for a short-lived access token (+ refresh token)|Scopes: ask only for the permissions you need|Redirect URIs must match exactly|Secrets live in environment variables; revoke and rotate any leaked key at once","Google sign-in demo"],
+["Supabase & Postgres","Supabase = Postgres database + Auth + Storage + APIs|Create tables and relationships|Row Level Security decides who can read or write which rows: switch it on|Never put the service-role key in a client app|Query with the client library or REST","App backend"],
+["Python automation","Scripts call APIs on a schedule via GitHub Actions (on: schedule, cron)|Alerts by email (SMTP) or messaging APIs|Add logging and failure alerts|Chain data, AI, output, with checks|Keep a human approval step for anything public","Scheduled bot"],
+["Deployment","Static sites (HTML/CSS/JS): GitHub Pages is free|Dynamic apps: Render runs web services; set environment variables in its dashboard|Docker packages an app and its dependencies into an image that runs anywhere|Read logs; know free-tier limits (apps may sleep)|Always write a README: what, how to run, how to deploy","One live project"]]},
+{n:"Cybersecurity & Ethical Hacking",c:"#c92a2a",ic:[["🛡","#c92a2a"],["Nm","#333"],["THM","#212c42"]],
+intro:"Ethical hacking means legal, permitted testing that makes systems safer. Practise only in labs you are allowed to attack.",
+p:[["Networking & fundamentals","IP identifies a device; DNS turns names into IPs; ports identify services (80 HTTP, 443 HTTPS, 22 SSH)|HTTP request/response; cookies and sessions keep you logged in|CIA triad: Confidentiality, Integrity, Availability|Encryption protects data; hashing fingerprints it; certificates prove identity|Strong passwords + MFA stop most attacks|Only test what you own or have written permission to test","Web-request diagram + glossary"],
+["Linux & tools","Know permissions and logs (/var/log)|ping, traceroute, curl, nslookup inspect networks|Nmap scans ports: authorised targets only|Wireshark shows packets|Practise in TryHackMe rooms or your own lab, never on real targets","Notes on 10 beginner rooms"],
+["Web security (OWASP Top 10)","OWASP Top 10 lists the most critical web risks|SQL injection: untrusted input changes a query; fix with parameterised queries|XSS: injected scripts run in other users’ browsers; fix by escaping output|Broken access control (IDOR): changing an ID reveals others’ data|Misconfiguration and exposed secrets are very common|Practise legally: OWASP Juice Shop, PortSwigger Web Security Academy","8 lab write-ups"],
+["Lab practice","Workflow: recon, scanning, enumeration, exploitation (lab only), report|Triage by severity, impact, evidence|A good report: summary, steps to reproduce, fix|CTFs build speed and creativity","1 full lab report"],
+["Defence & careers","Secure your own accounts, repos and API keys first|Secure coding: validate input, least privilege, update dependencies|Incident response: detect, contain, eradicate, recover, learn|Entry paths: IT support, then SOC analyst; certificates like CompTIA Security+ or Google Cybersecurity","Security checklist for your projects"]]}
+];
+const P=[{k:'cover'},{k:'toc'}];
+S.forEach((s,i)=>{P.push({k:'title',s:i});s.p.forEach((_,j)=>P.push({k:'topic',s:i,j}));P.push({k:'end',s:i})});
+P.push({k:'fin'});
+const tile=(t,d)=>`<div class="tile" style="background:${t[1]};animation-delay:${d*.08}s">${t[0]}</div>`;
+const sty=c=>`--c:${c};--h:${c}55`;
+const book=document.getElementById('book');let n=0;
+P.forEach((p,i)=>{const e=document.createElement('section');e.className='pg next';let s=S[p.s],h='',c='#2b579a';
+if(s)c=s.c;
+if(p.k=='cover'){e.className+=' cover';c='#d4af37';h=`<div class="row">${S.map(x=>x.ic[0]).map(tile).join('')}</div><h1><span>The Skills Book</span></h1><p style="font:16px system-ui;opacity:.9">8 skills · 365 days · one page at a time</p><p class="hint">Swipe left to turn the page ›<br>Swipe right to go back ‹</p>`}
+else if(p.k=='toc'){h=`<h2>Contents</h2><h1><span>Your 8 skills</span></h1>`+S.map((x,k)=>`<button class="btn" style="${sty(x.c)}" onclick="go(${P.findIndex(q=>q.k=='title'&&q.s==k)})">${k+1}. ${x.n}</button>`).join('')}
+else if(p.k=='title'){h=`<div class="big">${p.s+1}</div><div class="row" style="justify-content:flex-start">${s.ic.map(tile).join('')}</div><h1><span>${s.n}</span></h1><p style="font-size:17px;line-height:1.5;margin-bottom:14px">${s.intro}</p><h2>In this skill</h2><ul>${s.p.map(t=>`<li>${t[0]}</li>`).join('')}</ul>`}
+else if(p.k=='topic'){const t=s.p[p.j];h=`<h2>Skill ${p.s+1} · Chapter ${p.j+1}</h2><h1><span>${t[0]}</span></h1><ul>${t[1].split('|').map(b=>`<li>${b}</li>`).join('')}</ul><div class="do">Practice → ${t[2]}</div>`}
+else if(p.k=='end'){e.className+=' end';h=`<div class="big">🎉</div><h1><span>This is the end of Skill ${p.s+1}</span></h1><p style="font-size:18px;margin-bottom:8px">${s.n}: complete!</p><button class="btn" onclick="go(${i+1})">Go to the next skill →</button>`}
+else{e.className+=' end';c='#d4af37';h=`<div class="big">🏆</div><h1><span>The end of the book</span></h1><p style="font-size:17px;line-height:1.5">All 8 skills done. Final phase: build your portfolio (design site, GitHub projects, case studies), polish your CV and LinkedIn, then apply to jobs every day and practise interviews.</p><button class="btn" onclick="go(0)">Back to the cover</button>`}
+e.style.cssText=sty(c);e.innerHTML=h;book.appendChild(e)});
+const pgs=[...book.children],top=document.getElementById('top'),lbl=document.getElementById('lbl'),bar=document.querySelector('#bar i');
+function go(i){if(i<0||i>=P.length)return;n=i;pgs.forEach((e,k)=>{e.className=e.className.replace(/\b(prev|next|cur)\b/g,'').trim()+' '+(k<n?'prev':k>n?'next':'cur')});
+const p=P[n],s=S[p.s];pgs[n].scrollTop=0;
+top.innerHTML=(s?s.ic:S.map(x=>x.ic[0])).map(tile).join('');
+lbl.innerHTML=(s?`Skill ${p.s+1} of 8 · ${p.k=='topic'?s.p[p.j][0]:s.n}`:p.k=='cover'?'Cover':p.k=='toc'?'Contents':'The end')+`<br>Page ${n+1} of ${P.length}`;
+bar.style.width=(n/(P.length-1)*100)+'%';
+if(p.k=='end'||p.k=='fin')burst();
+try{localStorage.setItem('bk',n)}catch(e){}}
+let x0,y0;
+document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)go(n+(dx<0?1:-1))},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(n+1);if(e.key=='ArrowLeft')go(n-1)});
+pv.onclick=()=>go(n-1);nx.onclick=()=>go(n+1);
+function burst(){const c=document.getElementById('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const a=[...Array(150)].map(()=>({x:c.width/2,y:c.height*.4,vx:(Math.random()-.5)*15,vy:Math.random()*-14-3,r:Math.random()*7+3,h:Math.random()*360,l:130}));(function f(){x.clearRect(0,0,c.width,c.height);a.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.l--;x.fillStyle=`hsl(${p.h},90%,60%)`;x.fillRect(p.x,p.y,p.r,p.r*.6)});if(a[0].l>0)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+let st=0;try{st=+localStorage.getItem('bk')||0}catch(e){}
+setTimeout(()=>go(Math.min(st,P.length-1)),50);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
