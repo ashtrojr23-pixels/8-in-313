@@ -4,46 +4,49 @@
 <meta name="theme-color" content="#11141c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 <title>The Skills Book</title>
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:#1b1f2a;font-family:Georgia,'Times New Roman',serif;color:#2a2a2a;overflow:hidden;touch-action:pan-y}
-#app{height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#top{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px;background:#11141c;min-height:54px}
+html,body{height:100%;background:#10131b;font-family:'Patrick Hand','Segoe Print','Comic Sans MS',cursive;color:#222;overflow:hidden;touch-action:pan-y}
+#app{--c:#217346;height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:color-mix(in srgb,var(--c) 30%,#000);transition:background .6s}
+#tp{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px;min-height:54px;background:color-mix(in srgb,var(--c) 35%,#000)}
 .tile{width:36px;height:36px;border-radius:10px;color:#fff;font:700 14px system-ui,sans-serif;display:grid;place-items:center;box-shadow:0 2px 8px #0008;animation:pop .6s cubic-bezier(.3,1.6,.5,1) backwards}
 @keyframes pop{from{transform:scale(0) rotate(-120deg)}to{transform:none}}
 #book{flex:1;position:relative;margin:10px 12px;perspective:1500px}
-.pg{position:absolute;inset:0;background:linear-gradient(100deg,#e9dfc6,#fbf6e9 8%);border-radius:6px 16px 16px 6px;border-left:7px solid var(--c);box-shadow:0 8px 28px #000b;padding:18px 18px 14px 20px;overflow-y:auto;transform-origin:left center;backface-visibility:hidden;transition:transform .8s cubic-bezier(.6,.05,.25,1),opacity .8s}
-.pg.prev{transform:rotateY(-115deg);opacity:0;pointer-events:none}
-.pg.next{transform:translateX(24px) scale(.96);opacity:0;pointer-events:none}
+.pg{position:absolute;inset:0;border-radius:16px 6px 6px 16px;border-right:7px solid var(--c);box-shadow:0 8px 28px #000b;padding:18px 18px 14px 18px;overflow-y:auto;transform-origin:right center;backface-visibility:hidden;transition:transform .8s cubic-bezier(.6,.05,.25,1),opacity .8s;background-color:#fbfaf3;background-image:linear-gradient(color-mix(in srgb,var(--c) 16%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--c) 16%,transparent) 1px,transparent 1px);background-size:28px 28px}
+.pg.prev{transform:rotateY(115deg);opacity:0;pointer-events:none}
+.pg.next{transform:translateX(-24px) scale(.96);opacity:0;pointer-events:none}
 .pg.cur{transform:none;opacity:1}
-h1{font-size:25px;line-height:1.3;margin:2px 0 14px}
-h1 span{background:linear-gradient(transparent 56%,var(--h) 56%);padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:#111}
-h2{font:700 12px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
-ul{list-style:none}
-li{position:relative;padding:0 0 10px 24px;font-size:16.5px;line-height:1.5}
-li:before{content:'✦';position:absolute;left:0;color:var(--c)}
-.do{margin-top:6px;padding:11px 13px;border-radius:12px;background:var(--h);font:600 14px/1.4 system-ui,sans-serif;color:#1b1b1b}
-.big{font:800 70px/1 system-ui,sans-serif;color:var(--c);opacity:.9;animation:pop .8s backwards}
-.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 30% 20%,#34508f,#141a33 70%);color:#fff;border-left-color:#d4af37}
-.cover h1 span{color:#fff;background:linear-gradient(transparent 60%,#d4af3799 60%)}
-.cover h1{font-size:34px;animation:rise 1.2s .3s backwards}
-@keyframes rise{from{transform:translateY(30px);opacity:0}}
-.hint{margin-top:26px;font:14px system-ui,sans-serif;opacity:.85;animation:blink 2s infinite}
-@keyframes blink{50%{opacity:.3}}
-.row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:12px 0}
-.btn{display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;background:var(--c);color:#fff;font:700 16px system-ui,sans-serif;text-align:left}
-.end{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.end .big{font-size:84px;animation:bounce 1s infinite}
+.cv,.end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cv{color:#fff;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(160deg,color-mix(in srgb,var(--c) 85%,#fff),color-mix(in srgb,var(--c) 50%,#000));background-size:56px 56px,56px 56px,100% 100%}
+.tb{position:relative;display:inline-block;background:#fff;color:#111;padding:8px 20px;margin:14px 8px 18px 0;border:3px solid var(--c);outline:2px solid #fff;font-size:34px;line-height:1.15;max-width:100%}
+.tb:after{content:'';position:absolute;right:-9px;bottom:-9px;width:12px;height:12px;background:#fff;border:2px solid var(--c)}
+.tb.sm{font-size:25px;padding:6px 14px}
+.cv .tb{border-color:#fff;outline-color:color-mix(in srgb,var(--c) 40%,#000)}
+h2{font:700 13px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin-bottom:2px}
+ul{list-style:none}li{position:relative;padding:0 0 9px 26px;font-size:19px;line-height:1.35}
+li:before{content:'';position:absolute;left:2px;top:7px;width:11px;height:11px;border-radius:3px;background:var(--c)}
+.do{margin-top:6px;padding:11px 13px;border-radius:12px;background:color-mix(in srgb,var(--c) 22%,#fff);border:2px dashed var(--c);font-size:18px;line-height:1.3}
+.sub{font-size:22px;margin:4px 0}.hint{margin-top:30px;font-size:19px;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.lg{position:relative;width:120px;height:100px;margin:6px;animation:pop .8s backwards;flex:none}
+.lg i{position:absolute;right:4px;top:2px;width:80px;height:96px;border-radius:12px;background:color-mix(in srgb,var(--c) 55%,#fff);background-image:repeating-linear-gradient(transparent 0 24px,var(--c) 24px 32px)}
+.lg b{position:absolute;left:4px;top:14px;width:70px;height:70px;border-radius:12px;background:var(--c);color:#fff;font:700 34px system-ui,sans-serif;display:grid;place-items:center;border:2px solid #fff3;box-shadow:3px 3px 0 #0003}
+.row{display:flex;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.cn{float:right;margin:-6px -8px 0 6px}
+figure{margin:8px 0 18px;padding:10px;background:#fff;border:2px solid var(--c);border-radius:12px}figcaption{font-size:16px;margin-top:6px;color:#555}
+svg text{font-family:inherit}
+.btn{display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;background:var(--c);color:#fff;font:inherit;font-size:20px;text-align:left}
+.end .btn{text-align:center;max-width:320px}.end .big{font-size:84px;animation:bounce 1s infinite}
 @keyframes bounce{50%{transform:translateY(-14px) rotate(8deg)}}
-.end .btn{text-align:center;max-width:300px}
-#foot{padding:6px 12px 10px;background:#11141c;color:#cfd6e6;font:12px system-ui,sans-serif}
-#bar{height:5px;border-radius:5px;background:#2a3042;overflow:hidden;margin-bottom:6px}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4aa3ff,#d4af37);transition:width .6s}
-#nav{display:flex;align-items:center;gap:10px}#lbl{flex:1;text-align:center;line-height:1.3}
-#nav button{width:44px;height:38px;border:0;border-radius:10px;background:#252b3d;color:#fff;font-size:22px}
+#foot{padding:6px 12px 10px;background:color-mix(in srgb,var(--c) 25%,#000);color:#e6eee9;font-size:15px}
+#bar{height:5px;border-radius:5px;background:#fff3;overflow:hidden;margin-bottom:6px}#bar i{display:block;height:100%;width:0;background:#fff;transition:width .6s}
+#nav{display:flex;align-items:center;gap:10px}#lbl{flex:1;text-align:center;line-height:1.25}
+#nav button{width:44px;height:38px;border:0;border-radius:10px;background:#fff2;color:#fff;font-size:24px}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:9}
 </style></head><body>
-<div id="app"><header id="top"></header><main id="book"></main>
+<div id="app"><header id="tp"></header><main id="book"></main>
 <footer id="foot"><div id="bar"><i></i></div><div id="nav"><button id="pv">‹</button><div id="lbl"></div><button id="nx">›</button></div></footer></div>
 <canvas id="cf"></canvas>
 <script>
@@ -109,36 +112,48 @@ p:[["Networking & fundamentals","IP identifies a device; DNS turns names into IP
 ["Lab practice","Workflow: recon, scanning, enumeration, exploitation (lab only), report|Triage by severity, impact, evidence|A good report: summary, steps to reproduce, fix|CTFs build speed and creativity","1 full lab report"],
 ["Defence & careers","Secure your own accounts, repos and API keys first|Secure coding: validate input, least privilege, update dependencies|Incident response: detect, contain, eradicate, recover, learn|Entry paths: IT support, then SOC analyst; certificates like CompTIA Security+ or Google Cybersecurity","Security checklist for your projects"]]}
 ];
-const P=[{k:'cover'},{k:'toc'}];
-S.forEach((s,i)=>{P.push({k:'title',s:i});s.p.forEach((_,j)=>P.push({k:'topic',s:i,j}));P.push({k:'end',s:i})});
-P.push({k:'fin'});
+const D=[60,60,105,75,60,105,75,65],SH=["Office","Linux & YAML","Python","Photoshop","Logo Design","Data Analytics","Automation","Cybersecurity"];
+[["#0f6cbd","@"],["#2b579a","W"],["#217346","X"],["#c43e1c","P"],["#a4373a","A"]].forEach((o,j)=>S[0].p[j].o=o);
+const DG=[[["grid"],["flow","Type data|Format as Table|Add formulas|PivotTable|Chart"]],[["flow","Edit files|git add|git commit|git push|Pull request"],["flow","Terminal basics|Linux + scripts|cron schedule|GitHub Actions"]],[["py"],["flow","Idea|Write code|Run|Read the error|Fix|Commit"]],[["layers"],["flow","Open image|Select|Mask|Adjust|Export"]],[["flow","Brief|Sketch|Vector|Variations|Brand kit"],["flow","Wordmark|Lettermark|Symbol|Emblem|Combination"]],[["venn"],["flow","Ask|Prepare|Process|Analyse|Share|Act"]],[["flow","Your app|User consents|Auth code|Access token|API data"],["flow","Code|GitHub|Actions|Render|Live app"]],[["flow","Recon|Scan|Enumerate|Exploit (lab only)|Report"],["flow","Client|DNS|Firewall|Web server|Database"]]];
+function flow(L,c){const a=L.split('|');return `<svg viewBox="0 0 280 ${a.length*50}">`+a.map((t,i)=>`<rect x="30" y="${i*50+2}" width="220" height="34" rx="9" fill="${c}" opacity="${.72+.28*(i+1)/a.length}"/><text x="140" y="${i*50+25}" text-anchor="middle" fill="#fff" font-size="17">${t}</text>`+(i<a.length-1?`<path d="M140 ${i*50+38}v9m-5-5l5 5 5-5" stroke="${c}" stroke-width="2.5" fill="none"/>`:'')).join('')+`</svg><figcaption>${a.join(' → ')}</figcaption>`}
+function art(t,c){
+if(t=='grid'){let g='';[0,1,2].forEach(r=>[0,1,2].forEach(k=>{g+=`<rect x="${36+k*80}" y="${56+r*28}" width="80" height="28" fill="#fffdf6" stroke="#bbb"/>`}));return `<svg viewBox="0 0 280 150"><rect x="6" y="6" width="268" height="24" rx="4" fill="#fff" stroke="${c}"/><text x="14" y="23" font-size="15">fx   =SUM(A1:A3)</text>${['A','B','C'].map((h,k)=>`<rect x="${36+k*80}" y="34" width="80" height="22" fill="${c}"/><text x="${76+k*80}" y="51" text-anchor="middle" fill="#fff" font-size="15">${h}</text>`).join('')}${[1,2,3].map((h,r)=>`<rect x="6" y="${56+r*28}" width="30" height="28" fill="${c}" opacity=".8"/><text x="21" y="${75+r*28}" text-anchor="middle" fill="#fff" font-size="15">${h}</text>`).join('')}${g}<text x="76" y="75" text-anchor="middle" font-size="16">10</text><text x="76" y="103" text-anchor="middle" font-size="16">20</text><text x="76" y="131" text-anchor="middle" font-size="16">30</text><rect x="116" y="84" width="80" height="28" fill="none" stroke="${c}" stroke-width="3"/><rect x="191" y="107" width="8" height="8" fill="${c}"/><text x="156" y="103" text-anchor="middle" font-size="16">60</text></svg><figcaption>Columns (A, B, C), rows (1, 2, 3), a cell and the formula bar</figcaption>`}
+if(t=='py')return `<svg viewBox="0 0 280 150"><text x="10" y="22" font-size="16" fill="${c}">variable</text><rect x="10" y="30" width="80" height="34" rx="6" fill="#fff" stroke="${c}" stroke-width="2"/><text x="50" y="52" text-anchor="middle" font-size="16">name</text><path d="M92 47h40m-6-5l6 5-6 5" stroke="${c}" stroke-width="2" fill="none"/><rect x="134" y="30" width="110" height="34" rx="6" fill="${c}"/><text x="189" y="52" text-anchor="middle" fill="#fff" font-size="16">'Amina'</text><text x="10" y="96" font-size="16" fill="${c}">list  nums = [10, 20, 30]</text>${[10,20,30].map((v,i)=>`<rect x="${20+i*70}" y="104" width="64" height="30" fill="#fff" stroke="${c}" stroke-width="2"/><text x="${52+i*70}" y="125" text-anchor="middle" font-size="17">${v}</text><text x="${52+i*70}" y="147" text-anchor="middle" font-size="14" fill="${c}">index ${i}</text>`).join('')}</svg><figcaption>A variable points to a value; list items are numbered from 0</figcaption>`;
+if(t=='layers')return `<svg viewBox="0 0 280 150">${['Background','Photo layer','Text layer'].map((n,i)=>`<rect x="${30+i*22}" y="${90-i*34}" width="190" height="46" rx="6" fill="${c}" opacity="${.5+i*.25}" stroke="#fff" stroke-width="2"/><text x="${125+i*22}" y="${118-i*34}" text-anchor="middle" fill="#fff" font-size="17">${n}</text>`).join('')}</svg><figcaption>Layers stack like transparent sheets: top layer is seen first</figcaption>`;
+if(t=='venn')return `<svg viewBox="0 0 280 150"><circle cx="105" cy="75" r="58" fill="${c}" opacity=".55"/><circle cx="175" cy="75" r="58" fill="#f08c00" opacity=".55"/><text x="70" y="80" font-size="18">A only</text><text x="140" y="70" text-anchor="middle" font-size="15">INNER</text><text x="140" y="88" text-anchor="middle" font-size="15">JOIN</text><text x="210" y="80" font-size="18">B only</text></svg><figcaption>INNER JOIN = overlap; LEFT JOIN = all of A plus the overlap</figcaption>`}
 const tile=(t,d)=>`<div class="tile" style="background:${t[1]};animation-delay:${d*.08}s">${t[0]}</div>`;
-const sty=c=>`--c:${c};--h:${c}55`;
-const book=document.getElementById('book');let n=0;
-P.forEach((p,i)=>{const e=document.createElement('section');e.className='pg next';let s=S[p.s],h='',c='#2b579a';
-if(s)c=s.c;
-if(p.k=='cover'){e.className+=' cover';c='#d4af37';h=`<div class="row">${S.map(x=>x.ic[0]).map(tile).join('')}</div><h1><span>The Skills Book</span></h1><p style="font:16px system-ui;opacity:.9">8 skills · 365 days · one page at a time</p><p class="hint">Swipe left to turn the page ›<br>Swipe right to go back ‹</p>`}
-else if(p.k=='toc'){h=`<h2>Contents</h2><h1><span>Your 8 skills</span></h1>`+S.map((x,k)=>`<button class="btn" style="${sty(x.c)}" onclick="go(${P.findIndex(q=>q.k=='title'&&q.s==k)})">${k+1}. ${x.n}</button>`).join('')}
-else if(p.k=='title'){h=`<div class="big">${p.s+1}</div><div class="row" style="justify-content:flex-start">${s.ic.map(tile).join('')}</div><h1><span>${s.n}</span></h1><p style="font-size:17px;line-height:1.5;margin-bottom:14px">${s.intro}</p><h2>In this skill</h2><ul>${s.p.map(t=>`<li>${t[0]}</li>`).join('')}</ul>`}
-else if(p.k=='topic'){const t=s.p[p.j];h=`<h2>Skill ${p.s+1} · Chapter ${p.j+1}</h2><h1><span>${t[0]}</span></h1><ul>${t[1].split('|').map(b=>`<li>${b}</li>`).join('')}</ul><div class="do">Practice → ${t[2]}</div>`}
-else if(p.k=='end'){e.className+=' end';h=`<div class="big">🎉</div><h1><span>This is the end of Skill ${p.s+1}</span></h1><p style="font-size:18px;margin-bottom:8px">${s.n}: complete!</p><button class="btn" onclick="go(${i+1})">Go to the next skill →</button>`}
-else{e.className+=' end';c='#d4af37';h=`<div class="big">🏆</div><h1><span>The end of the book</span></h1><p style="font-size:17px;line-height:1.5">All 8 skills done. Final phase: build your portfolio (design site, GitHub projects, case studies), polish your CV and LinkedIn, then apply to jobs every day and practise interviews.</p><button class="btn" onclick="go(0)">Back to the cover</button>`}
-e.style.cssText=sty(c);e.innerHTML=h;book.appendChild(e)});
-const pgs=[...book.children],top=document.getElementById('top'),lbl=document.getElementById('lbl'),bar=document.querySelector('#bar i');
-function go(i){if(i<0||i>=P.length)return;n=i;pgs.forEach((e,k)=>{e.className=e.className.replace(/\b(prev|next|cur)\b/g,'').trim()+' '+(k<n?'prev':k>n?'next':'cur')});
-const p=P[n],s=S[p.s];pgs[n].scrollTop=0;
-top.innerHTML=(s?s.ic:S.map(x=>x.ic[0])).map(tile).join('');
-lbl.innerHTML=(s?`Skill ${p.s+1} of 8 · ${p.k=='topic'?s.p[p.j][0]:s.n}`:p.k=='cover'?'Cover':p.k=='toc'?'Contents':'The end')+`<br>Page ${n+1} of ${P.length}`;
+const lg=(s,c,z)=>`<div class="lg" style="--c:${c};zoom:${z||1}"><i></i><b>${s}</b></div>`;
+const col=p=>{const s=S[p.s];if(!s)return '#217346';const t=p.k=='topic'?s.p[p.j]:0;return t&&t.o?t.o[0]:s.c};
+const P=[{k:'cover'},{k:'toc'}];
+S.forEach((s,i)=>{P.push({k:'scover',s:i},{k:'title',s:i},{k:'dia',s:i});s.p.forEach((_,j)=>P.push({k:'topic',s:i,j}));P.push({k:'end',s:i})});
+P.push({k:'fin'});
+const hint='<p class="hint">Swipe left to right to open ›</p>';
+function html(p,i,s,c){const k=p.k;
+if(k=='cover')return `<div class="row">${S.map(x=>lg(x.ic[0][0],x.c,.5)).join('')}</div><div class="tb">The Skills Book</div><p class="sub">8 skills · 365 days · one page at a time</p>${hint}`;
+if(k=='toc')return `<h2>Contents</h2><div class="tb sm">Your 8 skills</div>`+S.map((x,q)=>`<button class="btn" style="--c:${x.c}" onclick="go(${P.findIndex(z=>z.k=='scover'&&z.s==q)})">${q+1}. ${x.n} · ${D[q]} days</button>`).join('');
+if(k=='scover')return `${lg(s.ic[0][0],c)}<p class="sub">${s.n}</p><div class="tb">${SH[p.s]} Study Notes</div><p class="sub">The ${D[p.s]}-Day Program</p>${hint}`;
+if(k=='title')return `<h2>Skill ${p.s+1} of 8</h2><div class="tb sm">${s.n}</div><div class="row" style="justify-content:flex-start">${s.ic.map(tile).join('')}</div><p style="font-size:20px;line-height:1.35;margin:6px 0 14px">${s.intro}</p><h2>Chapters</h2><ul>${s.p.map(t=>`<li>${t[0]}</li>`).join('')}</ul>`;
+if(k=='dia')return `<h2>${SH[p.s]}</h2><div class="tb sm">Illustrations</div>`+DG[p.s].map(d=>`<figure>${d[0]=='flow'?flow(d[1],c):art(d[0],c)}</figure>`).join('');
+if(k=='topic'){const t=s.p[p.j],o=t.o||s.ic[0];return `<div class="cn">${lg(o[1]||o[0],c,.45)}</div><h2>${s.n} · Chapter ${p.j+1}</h2><div class="tb sm">${t[0]}</div><ul>${t[1].split('|').map(b=>`<li>${b}</li>`).join('')}</ul><div class="do">Practice → ${t[2]}</div>`}
+if(k=='end')return `<div class="big">🎉</div><div class="tb sm">This is the end of Skill ${p.s+1}</div><p class="sub">${s.n}: complete!</p><button class="btn" onclick="go(${i+1})">Go to the next skill →</button>`;
+return `<div class="big">🏆</div><div class="tb sm">The end of the book</div><p style="font-size:20px;line-height:1.35">All 8 skills done. Final phase: build your portfolio, polish your CV and LinkedIn, apply to jobs every day and practise interviews.</p><button class="btn" onclick="go(0)">Back to the cover</button>`}
+const book=document.getElementById('book'),app=document.getElementById('app');let n=0;
+P.forEach((p,i)=>{const e=document.createElement('section'),s=S[p.s],c=col(p);p.c=c;e.className='pg next'+(p.k=='cover'||p.k=='scover'?' cv':p.k=='end'||p.k=='fin'?' end':'');e.style.setProperty('--c',c);e.innerHTML=html(p,i,s,c);book.appendChild(e)});
+const pgs=[...book.children],tp=document.getElementById('tp'),lbl=document.getElementById('lbl'),bar=document.querySelector('#bar i');
+function go(i){if(i<0||i>=P.length)return;n=i;pgs.forEach((e,k)=>{e.classList.remove('prev','next','cur');e.classList.add(k<n?'prev':k>n?'next':'cur')});
+const p=P[n],s=S[p.s],t=s&&p.k=='topic'?s.p[p.j]:0;pgs[n].scrollTop=0;app.style.setProperty('--c',p.c);
+tp.innerHTML=(s?s.ic.map((x,q)=>q==0&&t&&t.o?[t.o[1],t.o[0]]:x):S.map(x=>x.ic[0])).map(tile).join('');
+lbl.innerHTML=(s?`Skill ${p.s+1} of 8 · ${p.k=='topic'?t[0]:p.k=='scover'?'Cover · swipe to open':s.n}`:p.k=='cover'?'Cover · swipe to open':p.k=='toc'?'Contents':'The end')+`<br>Page ${n+1} of ${P.length}`;
 bar.style.width=(n/(P.length-1)*100)+'%';
 if(p.k=='end'||p.k=='fin')burst();
-try{localStorage.setItem('bk',n)}catch(e){}}
+try{localStorage.setItem('bk2',n)}catch(e){}}
 let x0,y0;
 document.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)go(n+(dx<0?1:-1))},{passive:true});
+document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)go(n+(dx>0?1:-1))},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(n+1);if(e.key=='ArrowLeft')go(n-1)});
-pv.onclick=()=>go(n-1);nx.onclick=()=>go(n+1);
+document.getElementById('pv').onclick=()=>go(n-1);document.getElementById('nx').onclick=()=>go(n+1);
 function burst(){const c=document.getElementById('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const a=[...Array(150)].map(()=>({x:c.width/2,y:c.height*.4,vx:(Math.random()-.5)*15,vy:Math.random()*-14-3,r:Math.random()*7+3,h:Math.random()*360,l:130}));(function f(){x.clearRect(0,0,c.width,c.height);a.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.l--;x.fillStyle=`hsl(${p.h},90%,60%)`;x.fillRect(p.x,p.y,p.r,p.r*.6)});if(a[0].l>0)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
-let st=0;try{st=+localStorage.getItem('bk')||0}catch(e){}
-setTimeout(()=>go(Math.min(st,P.length-1)),50);
+let st=0;try{st=+localStorage.getItem('bk2')||0}catch(e){}
+go(Math.min(st,P.length-1));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
